@@ -1,0 +1,2862 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>豆瓣电影Top250可视化分析</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/themes/macarons.js"></script>
+
+    
+</head>
+<body >
+            <style>
+        .tab {
+            overflow: hidden;
+            border: 1px solid #ccc;
+            background-color: #f1f1f1;
+        }
+
+        .tab button {
+            background-color: inherit;
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 12px 16px;
+            transition: 0.3s;
+        }
+
+        .tab button:hover {
+            background-color: #ddd;
+        }
+
+        .tab button.active {
+            background-color: #ccc;
+        }
+
+        .chart-container {
+            display: block;
+        }
+
+        .chart-container:nth-child(n+2) {
+            display: none;
+        }
+    </style>
+    <div class="tab">
+            <button class="tablinks" onclick="showChart(event, '120e2c1bae47482d85c317c5e04bbb9a')">评分排行</button>
+            <button class="tablinks" onclick="showChart(event, 'd4dc3ae5724d47eca5f445adb22c045b')">热度分析</button>
+            <button class="tablinks" onclick="showChart(event, '7e22a9bcea00401b9afc53752b0e5e27')">年份分布</button>
+            <button class="tablinks" onclick="showChart(event, '7f0cdecf02294b75af1c2f440b99c537')">评分热度关系</button>
+            <button class="tablinks" onclick="showChart(event, 'df7435beb1c44fd7a3c06e6917c1066c')">词云</button>
+    </div>
+
+    <div class="box">
+                <div id="120e2c1bae47482d85c317c5e04bbb9a" class="chart-container" style="width:900px; height:500px; "></div>
+    <script>
+            document.getElementById('120e2c1bae47482d85c317c5e04bbb9a').style.width = document.getElementById('120e2c1bae47482d85c317c5e04bbb9a').parentNode.clientWidth + 'px';
+        var chart_120e2c1bae47482d85c317c5e04bbb9a = echarts.init(
+            document.getElementById('120e2c1bae47482d85c317c5e04bbb9a'), 'macarons', {renderer: 'canvas', locale: 'ZH'});
+        var option_120e2c1bae47482d85c317c5e04bbb9a = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "bar",
+            "name": "\u8c46\u74e3\u8bc4\u5206",
+            "legendHoverLink": true,
+            "data": [
+                9.7,
+                9.6,
+                9.5,
+                9.5,
+                9.4,
+                9.5,
+                9.4,
+                9.4,
+                9.4,
+                9.4,
+                9.5,
+                9.4,
+                9.3,
+                9.3,
+                9.2,
+                9.3,
+                9.3,
+                9.3,
+                9.6,
+                9.1
+            ],
+            "realtimeSort": false,
+            "showBackground": false,
+            "stackStrategy": "samesign",
+            "cursor": "pointer",
+            "barMinHeight": 0,
+            "barCategoryGap": "20%",
+            "barGap": "30%",
+            "large": false,
+            "largeThreshold": 400,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "clip": true,
+            "zlevel": 0,
+            "z": 2,
+            "label": {
+                "show": true,
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u8c46\u74e3\u8bc4\u5206"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "\u8096\u7533\u514b\u7684\u6551\u8d4e",
+                "\u9738\u738b\u522b\u59ec",
+                "\u6cf0\u5766\u5c3c\u514b\u53f7",
+                "\u963f\u7518\u6b63\u4f20",
+                "\u5343\u4e0e\u5343\u5bfb",
+                "\u7f8e\u4e3d\u4eba\u751f",
+                "\u661f\u9645\u7a7f\u8d8a",
+                "\u8fd9\u4e2a\u6740\u624b\u4e0d\u592a\u51b7",
+                "\u76d7\u68a6\u7a7a\u95f4",
+                "\u695a\u95e8\u7684\u4e16\u754c",
+                "\u8f9b\u5fb7\u52d2\u7684\u540d\u5355",
+                "\u5fe0\u72ac\u516b\u516c\u7684\u6545\u4e8b",
+                "\u6d77\u4e0a\u94a2\u7434\u5e08",
+                "\u75af\u72c2\u52a8\u7269\u57ce",
+                "\u4e09\u50bb\u5927\u95f9\u5b9d\u83b1\u575e",
+                "\u673a\u5668\u4eba\u603b\u52a8\u5458",
+                "\u653e\u725b\u73ed\u7684\u6625\u5929",
+                "\u65e0\u95f4\u9053",
+                "\u63a7\u65b9\u8bc1\u4eba",
+                "\u5bfb\u68a6\u73af\u6e38\u8bb0"
+            ]
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "\u8c46\u74e3Top250 \u7535\u5f71\u8bc4\u5206\u6392\u884c",
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ],
+    "dataZoom": {
+        "show": true,
+        "type": "slider",
+        "showDetail": true,
+        "showDataShadow": true,
+        "realtime": true,
+        "start": 20,
+        "end": 80,
+        "orient": "horizontal",
+        "zoomLock": false,
+        "filterMode": "filter"
+    }
+};
+        chart_120e2c1bae47482d85c317c5e04bbb9a.setOption(option_120e2c1bae47482d85c317c5e04bbb9a);
+    </script>
+                <div id="d4dc3ae5724d47eca5f445adb22c045b" class="chart-container" style="width:900px; height:500px; "></div>
+    <script>
+            document.getElementById('d4dc3ae5724d47eca5f445adb22c045b').style.width = document.getElementById('d4dc3ae5724d47eca5f445adb22c045b').parentNode.clientWidth + 'px';
+        var chart_d4dc3ae5724d47eca5f445adb22c045b = echarts.init(
+            document.getElementById('d4dc3ae5724d47eca5f445adb22c045b'), 'macarons', {renderer: 'canvas', locale: 'ZH'});
+        var option_d4dc3ae5724d47eca5f445adb22c045b = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "line",
+            "name": "\u8bc4\u4ef7\u4eba\u6570",
+            "connectNulls": false,
+            "xAxisIndex": 0,
+            "symbolSize": 4,
+            "showSymbol": true,
+            "smooth": false,
+            "clip": true,
+            "step": false,
+            "stackStrategy": "samesign",
+            "data": [
+                [
+                    "\u8096\u7533\u514b\u7684\u6551\u8d4e",
+                    3265741
+                ],
+                [
+                    "\u9738\u738b\u522b\u59ec",
+                    2409155
+                ],
+                [
+                    "\u6cf0\u5766\u5c3c\u514b\u53f7",
+                    2483076
+                ],
+                [
+                    "\u963f\u7518\u6b63\u4f20",
+                    2417499
+                ],
+                [
+                    "\u5343\u4e0e\u5343\u5bfb",
+                    2521668
+                ],
+                [
+                    "\u7f8e\u4e3d\u4eba\u751f",
+                    1474160
+                ],
+                [
+                    "\u661f\u9645\u7a7f\u8d8a",
+                    2164379
+                ],
+                [
+                    "\u8fd9\u4e2a\u6740\u624b\u4e0d\u592a\u51b7",
+                    2540322
+                ],
+                [
+                    "\u76d7\u68a6\u7a7a\u95f4",
+                    2312317
+                ],
+                [
+                    "\u695a\u95e8\u7684\u4e16\u754c",
+                    2004014
+                ],
+                [
+                    "\u8f9b\u5fb7\u52d2\u7684\u540d\u5355",
+                    1240949
+                ],
+                [
+                    "\u5fe0\u72ac\u516b\u516c\u7684\u6545\u4e8b",
+                    1535757
+                ],
+                [
+                    "\u6d77\u4e0a\u94a2\u7434\u5e08",
+                    1869739
+                ],
+                [
+                    "\u75af\u72c2\u52a8\u7269\u57ce",
+                    2302368
+                ],
+                [
+                    "\u4e09\u50bb\u5927\u95f9\u5b9d\u83b1\u575e",
+                    2067862
+                ],
+                [
+                    "\u673a\u5668\u4eba\u603b\u52a8\u5458",
+                    1482146
+                ],
+                [
+                    "\u653e\u725b\u73ed\u7684\u6625\u5929",
+                    1465479
+                ],
+                [
+                    "\u65e0\u95f4\u9053",
+                    1555001
+                ],
+                [
+                    "\u63a7\u65b9\u8bc1\u4eba",
+                    735004
+                ],
+                [
+                    "\u5bfb\u68a6\u73af\u6e38\u8bb0",
+                    1972309
+                ]
+            ],
+            "hoverAnimation": true,
+            "label": {
+                "show": true,
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "logBase": 10,
+            "seriesLayoutBy": "column",
+            "lineStyle": {
+                "show": false
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "zlevel": 0,
+            "z": 0
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u8bc4\u4ef7\u4eba\u6570"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "\u8096\u7533\u514b\u7684\u6551\u8d4e",
+                "\u9738\u738b\u522b\u59ec",
+                "\u6cf0\u5766\u5c3c\u514b\u53f7",
+                "\u963f\u7518\u6b63\u4f20",
+                "\u5343\u4e0e\u5343\u5bfb",
+                "\u7f8e\u4e3d\u4eba\u751f",
+                "\u661f\u9645\u7a7f\u8d8a",
+                "\u8fd9\u4e2a\u6740\u624b\u4e0d\u592a\u51b7",
+                "\u76d7\u68a6\u7a7a\u95f4",
+                "\u695a\u95e8\u7684\u4e16\u754c",
+                "\u8f9b\u5fb7\u52d2\u7684\u540d\u5355",
+                "\u5fe0\u72ac\u516b\u516c\u7684\u6545\u4e8b",
+                "\u6d77\u4e0a\u94a2\u7434\u5e08",
+                "\u75af\u72c2\u52a8\u7269\u57ce",
+                "\u4e09\u50bb\u5927\u95f9\u5b9d\u83b1\u575e",
+                "\u673a\u5668\u4eba\u603b\u52a8\u5458",
+                "\u653e\u725b\u73ed\u7684\u6625\u5929",
+                "\u65e0\u95f4\u9053",
+                "\u63a7\u65b9\u8bc1\u4eba",
+                "\u5bfb\u68a6\u73af\u6e38\u8bb0"
+            ]
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "\u70ed\u5ea6\uff08\u8bc4\u4ef7\u4eba\u6570\uff09",
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_d4dc3ae5724d47eca5f445adb22c045b.setOption(option_d4dc3ae5724d47eca5f445adb22c045b);
+    </script>
+                <div id="7e22a9bcea00401b9afc53752b0e5e27" class="chart-container" style="width:900px; height:500px; "></div>
+    <script>
+            document.getElementById('7e22a9bcea00401b9afc53752b0e5e27').style.width = document.getElementById('7e22a9bcea00401b9afc53752b0e5e27').parentNode.clientWidth + 'px';
+        var chart_7e22a9bcea00401b9afc53752b0e5e27 = echarts.init(
+            document.getElementById('7e22a9bcea00401b9afc53752b0e5e27'), 'macarons', {renderer: 'canvas', locale: 'ZH'});
+        var option_7e22a9bcea00401b9afc53752b0e5e27 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "pie",
+            "colorBy": "data",
+            "legendHoverLink": true,
+            "selectedMode": false,
+            "selectedOffset": 10,
+            "clockwise": true,
+            "startAngle": 90,
+            "minAngle": 0,
+            "minShowLabelAngle": 0,
+            "avoidLabelOverlap": true,
+            "stillShowZeroSum": true,
+            "percentPrecision": 2,
+            "showEmptyCircle": true,
+            "emptyCircleStyle": {
+                "color": "lightgray",
+                "borderColor": "#000",
+                "borderWidth": 0,
+                "borderType": "solid",
+                "borderDashOffset": 0,
+                "borderCap": "butt",
+                "borderJoin": "bevel",
+                "borderMiterLimit": 10,
+                "opacity": 1
+            },
+            "data": [
+                {
+                    "name": "\u672a\u77e5",
+                    "value": 248
+                },
+                {
+                    "name": "2021",
+                    "value": 1
+                },
+                {
+                    "name": "1985",
+                    "value": 1
+                }
+            ],
+            "radius": [
+                "0%",
+                "75%"
+            ],
+            "center": [
+                "50%",
+                "50%"
+            ],
+            "label": {
+                "show": true,
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "labelLine": {
+                "show": true,
+                "showAbove": false,
+                "length": 15,
+                "length2": 15,
+                "smooth": false,
+                "minTurnAngle": 90,
+                "maxSurfaceAngle": 90
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u672a\u77e5",
+                "2021",
+                "1985"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u9ad8\u5206\u7535\u5f71\u5e74\u4efd\u5206\u5e03",
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_7e22a9bcea00401b9afc53752b0e5e27.setOption(option_7e22a9bcea00401b9afc53752b0e5e27);
+    </script>
+                <div id="7f0cdecf02294b75af1c2f440b99c537" class="chart-container" style="width:900px; height:500px; "></div>
+    <script>
+            document.getElementById('7f0cdecf02294b75af1c2f440b99c537').style.width = document.getElementById('7f0cdecf02294b75af1c2f440b99c537').parentNode.clientWidth + 'px';
+        var chart_7f0cdecf02294b75af1c2f440b99c537 = echarts.init(
+            document.getElementById('7f0cdecf02294b75af1c2f440b99c537'), 'macarons', {renderer: 'canvas', locale: 'ZH'});
+        var option_7f0cdecf02294b75af1c2f440b99c537 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "scatter",
+            "name": "\u8bc4\u5206-\u70ed\u5ea6",
+            "symbolSize": 10,
+            "data": [
+                [
+                    9.7,
+                    3265741
+                ],
+                [
+                    9.6,
+                    2409155
+                ],
+                [
+                    9.5,
+                    2483076
+                ],
+                [
+                    9.5,
+                    2417499
+                ],
+                [
+                    9.4,
+                    2521668
+                ],
+                [
+                    9.5,
+                    1474160
+                ],
+                [
+                    9.4,
+                    2164379
+                ],
+                [
+                    9.4,
+                    2540322
+                ],
+                [
+                    9.4,
+                    2312317
+                ],
+                [
+                    9.4,
+                    2004014
+                ],
+                [
+                    9.5,
+                    1240949
+                ],
+                [
+                    9.4,
+                    1535757
+                ],
+                [
+                    9.3,
+                    1869739
+                ],
+                [
+                    9.3,
+                    2302368
+                ],
+                [
+                    9.2,
+                    2067862
+                ],
+                [
+                    9.3,
+                    1482146
+                ],
+                [
+                    9.3,
+                    1465479
+                ],
+                [
+                    9.3,
+                    1555001
+                ],
+                [
+                    9.6,
+                    735004
+                ],
+                [
+                    9.1,
+                    1972309
+                ]
+            ],
+            "label": {
+                "show": true,
+                "position": "right",
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "silent": false
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u8bc4\u5206-\u70ed\u5ea6"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                9.7,
+                9.6,
+                9.5,
+                9.5,
+                9.4,
+                9.5,
+                9.4,
+                9.4,
+                9.4,
+                9.4,
+                9.5,
+                9.4,
+                9.3,
+                9.3,
+                9.2,
+                9.3,
+                9.3,
+                9.3,
+                9.6,
+                9.1
+            ]
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "\u8bc4\u5206\u4e0e\u70ed\u5ea6\u5173\u7cfb",
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_7f0cdecf02294b75af1c2f440b99c537.setOption(option_7f0cdecf02294b75af1c2f440b99c537);
+    </script>
+                <div id="df7435beb1c44fd7a3c06e6917c1066c" class="chart-container" style="width:900px; height:500px; "></div>
+    <script>
+            document.getElementById('df7435beb1c44fd7a3c06e6917c1066c').style.width = document.getElementById('df7435beb1c44fd7a3c06e6917c1066c').parentNode.clientWidth + 'px';
+        var chart_df7435beb1c44fd7a3c06e6917c1066c = echarts.init(
+            document.getElementById('df7435beb1c44fd7a3c06e6917c1066c'), 'macarons', {renderer: 'canvas', locale: 'ZH'});
+        var option_df7435beb1c44fd7a3c06e6917c1066c = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                20,
+                100
+            ],
+            "data": [
+                {
+                    "name": "\u8096\u7533\u514b\u7684\u6551\u8d4e",
+                    "value": 3265741,
+                    "textStyle": {
+                        "color": "rgb(36,45,68)"
+                    }
+                },
+                {
+                    "name": "\u9738\u738b\u522b\u59ec",
+                    "value": 2409155,
+                    "textStyle": {
+                        "color": "rgb(58,6,49)"
+                    }
+                },
+                {
+                    "name": "\u6cf0\u5766\u5c3c\u514b\u53f7",
+                    "value": 2483076,
+                    "textStyle": {
+                        "color": "rgb(86,10,52)"
+                    }
+                },
+                {
+                    "name": "\u963f\u7518\u6b63\u4f20",
+                    "value": 2417499,
+                    "textStyle": {
+                        "color": "rgb(54,108,115)"
+                    }
+                },
+                {
+                    "name": "\u5343\u4e0e\u5343\u5bfb",
+                    "value": 2521668,
+                    "textStyle": {
+                        "color": "rgb(83,40,55)"
+                    }
+                },
+                {
+                    "name": "\u7f8e\u4e3d\u4eba\u751f",
+                    "value": 1474160,
+                    "textStyle": {
+                        "color": "rgb(69,113,106)"
+                    }
+                },
+                {
+                    "name": "\u661f\u9645\u7a7f\u8d8a",
+                    "value": 2164379,
+                    "textStyle": {
+                        "color": "rgb(143,12,159)"
+                    }
+                },
+                {
+                    "name": "\u8fd9\u4e2a\u6740\u624b\u4e0d\u592a\u51b7",
+                    "value": 2540322,
+                    "textStyle": {
+                        "color": "rgb(5,13,45)"
+                    }
+                },
+                {
+                    "name": "\u76d7\u68a6\u7a7a\u95f4",
+                    "value": 2312317,
+                    "textStyle": {
+                        "color": "rgb(154,116,38)"
+                    }
+                },
+                {
+                    "name": "\u695a\u95e8\u7684\u4e16\u754c",
+                    "value": 2004014,
+                    "textStyle": {
+                        "color": "rgb(7,22,141)"
+                    }
+                },
+                {
+                    "name": "\u8f9b\u5fb7\u52d2\u7684\u540d\u5355",
+                    "value": 1240949,
+                    "textStyle": {
+                        "color": "rgb(148,39,150)"
+                    }
+                },
+                {
+                    "name": "\u5fe0\u72ac\u516b\u516c\u7684\u6545\u4e8b",
+                    "value": 1535757,
+                    "textStyle": {
+                        "color": "rgb(108,149,118)"
+                    }
+                },
+                {
+                    "name": "\u6d77\u4e0a\u94a2\u7434\u5e08",
+                    "value": 1869739,
+                    "textStyle": {
+                        "color": "rgb(159,145,117)"
+                    }
+                },
+                {
+                    "name": "\u75af\u72c2\u52a8\u7269\u57ce",
+                    "value": 2302368,
+                    "textStyle": {
+                        "color": "rgb(67,35,34)"
+                    }
+                },
+                {
+                    "name": "\u4e09\u50bb\u5927\u95f9\u5b9d\u83b1\u575e",
+                    "value": 2067862,
+                    "textStyle": {
+                        "color": "rgb(98,9,73)"
+                    }
+                },
+                {
+                    "name": "\u673a\u5668\u4eba\u603b\u52a8\u5458",
+                    "value": 1482146,
+                    "textStyle": {
+                        "color": "rgb(93,20,52)"
+                    }
+                },
+                {
+                    "name": "\u653e\u725b\u73ed\u7684\u6625\u5929",
+                    "value": 1465479,
+                    "textStyle": {
+                        "color": "rgb(44,37,135)"
+                    }
+                },
+                {
+                    "name": "\u65e0\u95f4\u9053",
+                    "value": 1555001,
+                    "textStyle": {
+                        "color": "rgb(118,124,69)"
+                    }
+                },
+                {
+                    "name": "\u63a7\u65b9\u8bc1\u4eba",
+                    "value": 735004,
+                    "textStyle": {
+                        "color": "rgb(145,137,25)"
+                    }
+                },
+                {
+                    "name": "\u5bfb\u68a6\u73af\u6e38\u8bb0",
+                    "value": 1972309,
+                    "textStyle": {
+                        "color": "rgb(5,30,9)"
+                    }
+                },
+                {
+                    "name": "\u5927\u8bdd\u897f\u6e38\u4e4b\u5927\u5723\u5a36\u4eb2",
+                    "value": 1701214,
+                    "textStyle": {
+                        "color": "rgb(90,121,11)"
+                    }
+                },
+                {
+                    "name": "\u7194\u7089",
+                    "value": 1031427,
+                    "textStyle": {
+                        "color": "rgb(146,51,8)"
+                    }
+                },
+                {
+                    "name": "\u89e6\u4e0d\u53ef\u53ca",
+                    "value": 1287438,
+                    "textStyle": {
+                        "color": "rgb(155,110,153)"
+                    }
+                },
+                {
+                    "name": "\u6559\u7236",
+                    "value": 1100202,
+                    "textStyle": {
+                        "color": "rgb(66,45,35)"
+                    }
+                },
+                {
+                    "name": "\u672b\u4ee3\u7687\u5e1d",
+                    "value": 1022570,
+                    "textStyle": {
+                        "color": "rgb(22,84,2)"
+                    }
+                },
+                {
+                    "name": "\u54c8\u5229\u00b7\u6ce2\u7279\u4e0e\u9b54\u6cd5\u77f3",
+                    "value": 1412961,
+                    "textStyle": {
+                        "color": "rgb(141,104,159)"
+                    }
+                },
+                {
+                    "name": "\u5f53\u5e78\u798f\u6765\u6572\u95e8",
+                    "value": 1679683,
+                    "textStyle": {
+                        "color": "rgb(22,90,150)"
+                    }
+                },
+                {
+                    "name": "\u9f99\u732b",
+                    "value": 1404209,
+                    "textStyle": {
+                        "color": "rgb(26,80,10)"
+                    }
+                },
+                {
+                    "name": "\u6d3b\u7740",
+                    "value": 964686,
+                    "textStyle": {
+                        "color": "rgb(144,30,62)"
+                    }
+                },
+                {
+                    "name": "\u6026\u7136\u5fc3\u52a8",
+                    "value": 2041255,
+                    "textStyle": {
+                        "color": "rgb(136,32,3)"
+                    }
+                },
+                {
+                    "name": "\u8759\u8760\u4fa0\uff1a\u9ed1\u6697\u9a91\u58eb",
+                    "value": 1186993,
+                    "textStyle": {
+                        "color": "rgb(38,72,43)"
+                    }
+                },
+                {
+                    "name": "\u6307\u73af\u738b3\uff1a\u738b\u8005\u65e0\u654c",
+                    "value": 905263,
+                    "textStyle": {
+                        "color": "rgb(41,113,118)"
+                    }
+                },
+                {
+                    "name": "\u6211\u4e0d\u662f\u836f\u795e",
+                    "value": 2339840,
+                    "textStyle": {
+                        "color": "rgb(41,58,12)"
+                    }
+                },
+                {
+                    "name": "\u4e71\u4e16\u4f73\u4eba",
+                    "value": 789835,
+                    "textStyle": {
+                        "color": "rgb(123,137,61)"
+                    }
+                },
+                {
+                    "name": "\u98de\u5c4b\u73af\u6e38\u8bb0",
+                    "value": 1491696,
+                    "textStyle": {
+                        "color": "rgb(147,80,42)"
+                    }
+                },
+                {
+                    "name": "\u8ba9\u5b50\u5f39\u98de",
+                    "value": 1911332,
+                    "textStyle": {
+                        "color": "rgb(62,148,57)"
+                    }
+                },
+                {
+                    "name": "\u54c8\u5c14\u7684\u79fb\u52a8\u57ce\u5821",
+                    "value": 1281947,
+                    "textStyle": {
+                        "color": "rgb(30,63,48)"
+                    }
+                },
+                {
+                    "name": "\u5341\u4e8c\u6012\u6c49",
+                    "value": 575090,
+                    "textStyle": {
+                        "color": "rgb(81,114,113)"
+                    }
+                },
+                {
+                    "name": "\u6d77\u8482\u548c\u7237\u7237",
+                    "value": 773610,
+                    "textStyle": {
+                        "color": "rgb(72,147,55)"
+                    }
+                },
+                {
+                    "name": "\u7d20\u5a9b",
+                    "value": 772228,
+                    "textStyle": {
+                        "color": "rgb(79,77,56)"
+                    }
+                },
+                {
+                    "name": "\u732b\u9f20\u6e38\u620f",
+                    "value": 1202598,
+                    "textStyle": {
+                        "color": "rgb(140,49,157)"
+                    }
+                },
+                {
+                    "name": "\u5929\u7a7a\u4e4b\u57ce",
+                    "value": 1003903,
+                    "textStyle": {
+                        "color": "rgb(53,70,115)"
+                    }
+                },
+                {
+                    "name": "\u9b3c\u5b50\u6765\u4e86",
+                    "value": 711194,
+                    "textStyle": {
+                        "color": "rgb(88,60,139)"
+                    }
+                },
+                {
+                    "name": "\u6454\u8de4\u5427\uff01\u7238\u7238",
+                    "value": 1737291,
+                    "textStyle": {
+                        "color": "rgb(113,82,156)"
+                    }
+                },
+                {
+                    "name": "\u5c11\u5e74\u6d3e\u7684\u5947\u5e7b\u6f02\u6d41",
+                    "value": 1483672,
+                    "textStyle": {
+                        "color": "rgb(39,50,25)"
+                    }
+                },
+                {
+                    "name": "\u94a2\u7434\u5bb6",
+                    "value": 746011,
+                    "textStyle": {
+                        "color": "rgb(6,124,80)"
+                    }
+                },
+                {
+                    "name": "\u6307\u73af\u738b2\uff1a\u53cc\u5854\u5947\u5175",
+                    "value": 852424,
+                    "textStyle": {
+                        "color": "rgb(98,60,21)"
+                    }
+                },
+                {
+                    "name": "\u6b7b\u4ea1\u8bd7\u793e",
+                    "value": 874795,
+                    "textStyle": {
+                        "color": "rgb(129,15,29)"
+                    }
+                },
+                {
+                    "name": "\u5927\u8bdd\u897f\u6e38\u4e4b\u6708\u5149\u5b9d\u76d2",
+                    "value": 1359485,
+                    "textStyle": {
+                        "color": "rgb(42,64,72)"
+                    }
+                },
+                {
+                    "name": "\u4f55\u4ee5\u4e3a\u5bb6",
+                    "value": 1157901,
+                    "textStyle": {
+                        "color": "rgb(159,13,68)"
+                    }
+                },
+                {
+                    "name": "\u7eff\u76ae\u4e66",
+                    "value": 1882073,
+                    "textStyle": {
+                        "color": "rgb(76,124,119)"
+                    }
+                },
+                {
+                    "name": "\u95fb\u9999\u8bc6\u5973\u4eba",
+                    "value": 1017370,
+                    "textStyle": {
+                        "color": "rgb(63,53,41)"
+                    }
+                },
+                {
+                    "name": "\u5927\u95f9\u5929\u5bab",
+                    "value": 506811,
+                    "textStyle": {
+                        "color": "rgb(130,82,112)"
+                    }
+                },
+                {
+                    "name": "\u9ed1\u5ba2\u5e1d\u56fd",
+                    "value": 945097,
+                    "textStyle": {
+                        "color": "rgb(141,13,66)"
+                    }
+                },
+                {
+                    "name": "\u6307\u73af\u738b1\uff1a\u62a4\u6212\u4f7f\u8005",
+                    "value": 954843,
+                    "textStyle": {
+                        "color": "rgb(30,114,139)"
+                    }
+                },
+                {
+                    "name": "\u7f57\u9a6c\u5047\u65e5",
+                    "value": 1044267,
+                    "textStyle": {
+                        "color": "rgb(104,127,36)"
+                    }
+                },
+                {
+                    "name": "\u6559\u72362",
+                    "value": 635926,
+                    "textStyle": {
+                        "color": "rgb(75,110,158)"
+                    }
+                },
+                {
+                    "name": "\u72ee\u5b50\u738b",
+                    "value": 956011,
+                    "textStyle": {
+                        "color": "rgb(62,94,134)"
+                    }
+                },
+                {
+                    "name": "\u5929\u5802\u7535\u5f71\u9662",
+                    "value": 737987,
+                    "textStyle": {
+                        "color": "rgb(145,81,14)"
+                    }
+                },
+                {
+                    "name": "\u996e\u98df\u7537\u5973",
+                    "value": 720663,
+                    "textStyle": {
+                        "color": "rgb(94,73,18)"
+                    }
+                },
+                {
+                    "name": "\u8fa9\u62a4\u4eba",
+                    "value": 655364,
+                    "textStyle": {
+                        "color": "rgb(131,152,14)"
+                    }
+                },
+                {
+                    "name": "\u672c\u6770\u660e\u00b7\u5df4\u987f\u5947\u4e8b",
+                    "value": 1100112,
+                    "textStyle": {
+                        "color": "rgb(33,133,26)"
+                    }
+                },
+                {
+                    "name": "\u640f\u51fb\u4ff1\u4e50\u90e8",
+                    "value": 968681,
+                    "textStyle": {
+                        "color": "rgb(114,25,18)"
+                    }
+                },
+                {
+                    "name": "\u7f8e\u4e3d\u5fc3\u7075",
+                    "value": 850467,
+                    "textStyle": {
+                        "color": "rgb(91,32,36)"
+                    }
+                },
+                {
+                    "name": "\u7a7f\u6761\u7eb9\u7761\u8863\u7684\u7537\u5b69",
+                    "value": 638945,
+                    "textStyle": {
+                        "color": "rgb(27,62,27)"
+                    }
+                },
+                {
+                    "name": "\u60c5\u4e66",
+                    "value": 1318748,
+                    "textStyle": {
+                        "color": "rgb(24,82,110)"
+                    }
+                },
+                {
+                    "name": "\u54c8\u5229\u00b7\u6ce2\u7279\u4e0e\u6b7b\u4ea1\u5723\u5668(\u4e0b)",
+                    "value": 966036,
+                    "textStyle": {
+                        "color": "rgb(10,69,57)"
+                    }
+                },
+                {
+                    "name": "\u4e24\u6746\u5927\u70df\u67aa",
+                    "value": 674510,
+                    "textStyle": {
+                        "color": "rgb(136,160,144)"
+                    }
+                },
+                {
+                    "name": "\u7a83\u542c\u98ce\u66b4",
+                    "value": 629458,
+                    "textStyle": {
+                        "color": "rgb(85,3,158)"
+                    }
+                },
+                {
+                    "name": "\u97f3\u4e50\u4e4b\u58f0",
+                    "value": 681195,
+                    "textStyle": {
+                        "color": "rgb(154,156,148)"
+                    }
+                },
+                {
+                    "name": "\u529f\u592b",
+                    "value": 1328737,
+                    "textStyle": {
+                        "color": "rgb(36,101,141)"
+                    }
+                },
+                {
+                    "name": "\u54c8\u5229\u00b7\u6ce2\u7279\u4e0e\u963f\u5179\u5361\u73ed\u7684\u56da\u5f92",
+                    "value": 886232,
+                    "textStyle": {
+                        "color": "rgb(129,57,77)"
+                    }
+                },
+                {
+                    "name": "\u897f\u897f\u91cc\u7684\u7f8e\u4e3d\u4f20\u8bf4",
+                    "value": 1089134,
+                    "textStyle": {
+                        "color": "rgb(14,128,66)"
+                    }
+                },
+                {
+                    "name": "\u963f\u51e1\u8fbe",
+                    "value": 1580183,
+                    "textStyle": {
+                        "color": "rgb(111,148,22)"
+                    }
+                },
+                {
+                    "name": "\u770b\u4e0d\u89c1\u7684\u5ba2\u4eba",
+                    "value": 1434326,
+                    "textStyle": {
+                        "color": "rgb(59,127,140)"
+                    }
+                },
+                {
+                    "name": "\u62ef\u6551\u5927\u5175\u745e\u6069",
+                    "value": 721845,
+                    "textStyle": {
+                        "color": "rgb(99,117,158)"
+                    }
+                },
+                {
+                    "name": "\u6c89\u9ed8\u7684\u7f94\u7f8a",
+                    "value": 1011679,
+                    "textStyle": {
+                        "color": "rgb(28,31,106)"
+                    }
+                },
+                {
+                    "name": "\u5c0f\u978b\u5b50",
+                    "value": 462585,
+                    "textStyle": {
+                        "color": "rgb(87,97,149)"
+                    }
+                },
+                {
+                    "name": "\u5e03\u8fbe\u4f69\u65af\u5927\u996d\u5e97",
+                    "value": 1080519,
+                    "textStyle": {
+                        "color": "rgb(69,123,155)"
+                    }
+                },
+                {
+                    "name": "\u8774\u8776\u6548\u5e94",
+                    "value": 1063325,
+                    "textStyle": {
+                        "color": "rgb(102,85,61)"
+                    }
+                },
+                {
+                    "name": "\u98de\u8d8a\u75af\u4eba\u9662",
+                    "value": 601502,
+                    "textStyle": {
+                        "color": "rgb(92,0,38)"
+                    }
+                },
+                {
+                    "name": "\u7981\u95ed\u5c9b",
+                    "value": 1107994,
+                    "textStyle": {
+                        "color": "rgb(22,20,135)"
+                    }
+                },
+                {
+                    "name": "\u8fd8\u6709\u660e\u5929",
+                    "value": 361299,
+                    "textStyle": {
+                        "color": "rgb(160,48,138)"
+                    }
+                },
+                {
+                    "name": "\u5fc3\u7075\u6355\u624b",
+                    "value": 811992,
+                    "textStyle": {
+                        "color": "rgb(62,142,28)"
+                    }
+                },
+                {
+                    "name": "\u81f4\u547d\u9b54\u672f",
+                    "value": 960958,
+                    "textStyle": {
+                        "color": "rgb(138,151,26)"
+                    }
+                },
+                {
+                    "name": "\u4f4e\u4fd7\u5c0f\u8bf4",
+                    "value": 955294,
+                    "textStyle": {
+                        "color": "rgb(13,108,130)"
+                    }
+                },
+                {
+                    "name": "\u8d85\u8131",
+                    "value": 719696,
+                    "textStyle": {
+                        "color": "rgb(117,82,106)"
+                    }
+                },
+                {
+                    "name": "\u54c8\u5229\u00b7\u6ce2\u7279\u4e0e\u5bc6\u5ba4",
+                    "value": 912418,
+                    "textStyle": {
+                        "color": "rgb(110,35,136)"
+                    }
+                },
+                {
+                    "name": "\u4e00\u4e00",
+                    "value": 505470,
+                    "textStyle": {
+                        "color": "rgb(13,54,112)"
+                    }
+                },
+                {
+                    "name": "\u559c\u5267\u4e4b\u738b",
+                    "value": 1090767,
+                    "textStyle": {
+                        "color": "rgb(41,69,24)"
+                    }
+                },
+                {
+                    "name": "\u6469\u767b\u65f6\u4ee3",
+                    "value": 345437,
+                    "textStyle": {
+                        "color": "rgb(146,113,93)"
+                    }
+                },
+                {
+                    "name": "\u6740\u4eba\u56de\u5fc6",
+                    "value": 833387,
+                    "textStyle": {
+                        "color": "rgb(48,115,122)"
+                    }
+                },
+                {
+                    "name": "\u81f4\u547dID",
+                    "value": 944077,
+                    "textStyle": {
+                        "color": "rgb(35,104,119)"
+                    }
+                },
+                {
+                    "name": "\u6625\u5149\u4e4d\u6cc4",
+                    "value": 707422,
+                    "textStyle": {
+                        "color": "rgb(76,57,121)"
+                    }
+                },
+                {
+                    "name": "\u52a0\u52d2\u6bd4\u6d77\u76d7",
+                    "value": 965143,
+                    "textStyle": {
+                        "color": "rgb(31,16,83)"
+                    }
+                },
+                {
+                    "name": "\u6d77\u8c5a\u6e7e",
+                    "value": 381709,
+                    "textStyle": {
+                        "color": "rgb(99,109,111)"
+                    }
+                },
+                {
+                    "name": "\u7f8e\u56fd\u5f80\u4e8b",
+                    "value": 469978,
+                    "textStyle": {
+                        "color": "rgb(58,82,72)"
+                    }
+                },
+                {
+                    "name": "\u7ea2\u8fa3\u6912",
+                    "value": 567090,
+                    "textStyle": {
+                        "color": "rgb(47,10,28)"
+                    }
+                },
+                {
+                    "name": "\u4e03\u5b97\u7f6a",
+                    "value": 1058050,
+                    "textStyle": {
+                        "color": "rgb(19,3,113)"
+                    }
+                },
+                {
+                    "name": "\u5510\u4f2f\u864e\u70b9\u79cb\u9999",
+                    "value": 1220674,
+                    "textStyle": {
+                        "color": "rgb(106,151,115)"
+                    }
+                },
+                {
+                    "name": "\u72e9\u730e",
+                    "value": 468253,
+                    "textStyle": {
+                        "color": "rgb(96,119,134)"
+                    }
+                },
+                {
+                    "name": "\u5e7d\u7075\u516c\u4e3b",
+                    "value": 667243,
+                    "textStyle": {
+                        "color": "rgb(49,85,112)"
+                    }
+                },
+                {
+                    "name": "\u751c\u871c\u871c",
+                    "value": 670248,
+                    "textStyle": {
+                        "color": "rgb(10,133,29)"
+                    }
+                },
+                {
+                    "name": "\u5bc4\u751f\u866b",
+                    "value": 1543548,
+                    "textStyle": {
+                        "color": "rgb(72,11,29)"
+                    }
+                },
+                {
+                    "name": "\u8759\u8760\u4fa0\uff1a\u9ed1\u6697\u9a91\u58eb\u5d1b\u8d77",
+                    "value": 812028,
+                    "textStyle": {
+                        "color": "rgb(157,110,42)"
+                    }
+                },
+                {
+                    "name": "\u5929\u4e66\u5947\u8c2d",
+                    "value": 333277,
+                    "textStyle": {
+                        "color": "rgb(122,93,131)"
+                    }
+                },
+                {
+                    "name": "7\u53f7\u623f\u7684\u793c\u7269",
+                    "value": 620474,
+                    "textStyle": {
+                        "color": "rgb(69,125,107)"
+                    }
+                },
+                {
+                    "name": "\u8d85\u80fd\u9646\u6218\u961f",
+                    "value": 1141941,
+                    "textStyle": {
+                        "color": "rgb(77,116,22)"
+                    }
+                },
+                {
+                    "name": "\u7b2c\u516d\u611f",
+                    "value": 634868,
+                    "textStyle": {
+                        "color": "rgb(123,36,91)"
+                    }
+                },
+                {
+                    "name": "\u7231\u5728\u9ece\u660e\u7834\u6653\u524d",
+                    "value": 797677,
+                    "textStyle": {
+                        "color": "rgb(72,92,156)"
+                    }
+                },
+                {
+                    "name": "\u8336\u9986",
+                    "value": 207186,
+                    "textStyle": {
+                        "color": "rgb(149,113,156)"
+                    }
+                },
+                {
+                    "name": "\u7231\u5728\u65e5\u843d\u9ec4\u660f\u65f6",
+                    "value": 651340,
+                    "textStyle": {
+                        "color": "rgb(123,9,153)"
+                    }
+                },
+                {
+                    "name": "\u88ab\u5acc\u5f03\u7684\u677e\u5b50\u7684\u4e00\u751f",
+                    "value": 773639,
+                    "textStyle": {
+                        "color": "rgb(71,44,41)"
+                    }
+                },
+                {
+                    "name": "\u54c8\u5229\u00b7\u6ce2\u7279\u4e0e\u706b\u7130\u676f",
+                    "value": 798952,
+                    "textStyle": {
+                        "color": "rgb(128,99,113)"
+                    }
+                },
+                {
+                    "name": "\u5934\u8111\u7279\u5de5\u961f",
+                    "value": 802853,
+                    "textStyle": {
+                        "color": "rgb(74,122,119)"
+                    }
+                },
+                {
+                    "name": "\u672a\u9ebb\u7684\u90e8\u5c4b",
+                    "value": 423690,
+                    "textStyle": {
+                        "color": "rgb(14,20,146)"
+                    }
+                },
+                {
+                    "name": "\u91cd\u5e86\u68ee\u6797",
+                    "value": 920660,
+                    "textStyle": {
+                        "color": "rgb(99,27,124)"
+                    }
+                },
+                {
+                    "name": "\u501f\u4e1c\u897f\u7684\u5c0f\u4eba\u963f\u8389\u57c3\u8482",
+                    "value": 626344,
+                    "textStyle": {
+                        "color": "rgb(106,78,27)"
+                    }
+                },
+                {
+                    "name": "\u5165\u6b93\u5e08",
+                    "value": 741810,
+                    "textStyle": {
+                        "color": "rgb(101,114,22)"
+                    }
+                },
+                {
+                    "name": "\u83ca\u6b21\u90ce\u7684\u590f\u5929",
+                    "value": 672143,
+                    "textStyle": {
+                        "color": "rgb(18,117,80)"
+                    }
+                },
+                {
+                    "name": "\u65ad\u80cc\u5c71",
+                    "value": 781169,
+                    "textStyle": {
+                        "color": "rgb(134,71,156)"
+                    }
+                },
+                {
+                    "name": "\u526a\u5200\u624b\u7231\u5fb7\u534e",
+                    "value": 1118860,
+                    "textStyle": {
+                        "color": "rgb(60,127,124)"
+                    }
+                },
+                {
+                    "name": "\u52c7\u6562\u7684\u5fc3",
+                    "value": 604719,
+                    "textStyle": {
+                        "color": "rgb(117,11,144)"
+                    }
+                },
+                {
+                    "name": "\u65f6\u7a7a\u604b\u65c5\u4eba",
+                    "value": 790367,
+                    "textStyle": {
+                        "color": "rgb(53,115,19)"
+                    }
+                },
+                {
+                    "name": "\u9a6f\u9f99\u9ad8\u624b",
+                    "value": 863018,
+                    "textStyle": {
+                        "color": "rgb(49,70,113)"
+                    }
+                },
+                {
+                    "name": "\u6d88\u5931\u7684\u7231\u4eba",
+                    "value": 1070853,
+                    "textStyle": {
+                        "color": "rgb(130,154,154)"
+                    }
+                },
+                {
+                    "name": "\u65e0\u4eba\u77e5\u6653",
+                    "value": 371448,
+                    "textStyle": {
+                        "color": "rgb(75,30,7)"
+                    }
+                },
+                {
+                    "name": "\u5029\u5973\u5e7d\u9b42",
+                    "value": 834325,
+                    "textStyle": {
+                        "color": "rgb(143,74,158)"
+                    }
+                },
+                {
+                    "name": "\u50b2\u6162\u4e0e\u504f\u89c1",
+                    "value": 930686,
+                    "textStyle": {
+                        "color": "rgb(6,41,38)"
+                    }
+                },
+                {
+                    "name": "\u82b1\u6837\u5e74\u534e",
+                    "value": 802767,
+                    "textStyle": {
+                        "color": "rgb(28,147,28)"
+                    }
+                },
+                {
+                    "name": "\u65b0\u4e16\u754c",
+                    "value": 525934,
+                    "textStyle": {
+                        "color": "rgb(158,22,34)"
+                    }
+                },
+                {
+                    "name": "\u73a9\u5177\u603b\u52a8\u54583",
+                    "value": 591272,
+                    "textStyle": {
+                        "color": "rgb(49,123,133)"
+                    }
+                },
+                {
+                    "name": "\u5b8c\u7f8e\u7684\u4e16\u754c",
+                    "value": 359515,
+                    "textStyle": {
+                        "color": "rgb(125,13,120)"
+                    }
+                },
+                {
+                    "name": "\u4e00\u4e2a\u53eb\u6b27\u7ef4\u7684\u7537\u4eba\u51b3\u5b9a\u53bb\u6b7b",
+                    "value": 567461,
+                    "textStyle": {
+                        "color": "rgb(147,29,43)"
+                    }
+                },
+                {
+                    "name": "\u8272\uff0c\u6212",
+                    "value": 958707,
+                    "textStyle": {
+                        "color": "rgb(38,152,147)"
+                    }
+                },
+                {
+                    "name": "\u9633\u5149\u707f\u70c2\u7684\u65e5\u5b50",
+                    "value": 694501,
+                    "textStyle": {
+                        "color": "rgb(64,14,80)"
+                    }
+                },
+                {
+                    "name": "\u602a\u517d\u7535\u529b\u516c\u53f8",
+                    "value": 768839,
+                    "textStyle": {
+                        "color": "rgb(92,50,117)"
+                    }
+                },
+                {
+                    "name": "\u5c0f\u68ee\u6797 \u590f\u79cb\u7bc7",
+                    "value": 472617,
+                    "textStyle": {
+                        "color": "rgb(156,3,5)"
+                    }
+                },
+                {
+                    "name": "\u5929\u4f7f\u7231\u7f8e\u4e3d",
+                    "value": 1019906,
+                    "textStyle": {
+                        "color": "rgb(20,64,28)"
+                    }
+                },
+                {
+                    "name": "\u6559\u72363",
+                    "value": 431311,
+                    "textStyle": {
+                        "color": "rgb(22,50,56)"
+                    }
+                },
+                {
+                    "name": "\u4fa7\u8033\u503e\u542c",
+                    "value": 519741,
+                    "textStyle": {
+                        "color": "rgb(49,43,97)"
+                    }
+                },
+                {
+                    "name": "\u54ea\u5412\u95f9\u6d77",
+                    "value": 307673,
+                    "textStyle": {
+                        "color": "rgb(61,35,101)"
+                    }
+                },
+                {
+                    "name": "\u4e5d\u54c1\u829d\u9ebb\u5b98",
+                    "value": 792410,
+                    "textStyle": {
+                        "color": "rgb(51,132,5)"
+                    }
+                },
+                {
+                    "name": "\u8bf7\u4ee5\u4f60\u7684\u540d\u5b57\u547c\u5524\u6211",
+                    "value": 822440,
+                    "textStyle": {
+                        "color": "rgb(80,45,55)"
+                    }
+                },
+                {
+                    "name": "\u88ab\u89e3\u6551\u7684\u59dc\u6208",
+                    "value": 690736,
+                    "textStyle": {
+                        "color": "rgb(87,42,77)"
+                    }
+                },
+                {
+                    "name": "\u5e78\u798f\u7ec8\u70b9\u7ad9",
+                    "value": 640883,
+                    "textStyle": {
+                        "color": "rgb(107,74,43)"
+                    }
+                },
+                {
+                    "name": "\u91dc\u5c71\u884c",
+                    "value": 1347821,
+                    "textStyle": {
+                        "color": "rgb(118,140,25)"
+                    }
+                },
+                {
+                    "name": "\u795e\u5077\u5976\u7238",
+                    "value": 1045140,
+                    "textStyle": {
+                        "color": "rgb(108,45,53)"
+                    }
+                },
+                {
+                    "name": "\u5c0f\u68ee\u6797 \u51ac\u6625\u7bc7",
+                    "value": 419975,
+                    "textStyle": {
+                        "color": "rgb(92,141,10)"
+                    }
+                },
+                {
+                    "name": "\u559c\u5bb4",
+                    "value": 430591,
+                    "textStyle": {
+                        "color": "rgb(125,57,71)"
+                    }
+                },
+                {
+                    "name": "\u8424\u706b\u4e4b\u68ee",
+                    "value": 609788,
+                    "textStyle": {
+                        "color": "rgb(79,13,55)"
+                    }
+                },
+                {
+                    "name": "\u544a\u767d",
+                    "value": 742735,
+                    "textStyle": {
+                        "color": "rgb(53,85,41)"
+                    }
+                },
+                {
+                    "name": "\u739b\u4e3d\u548c\u9ea6\u514b\u65af",
+                    "value": 469940,
+                    "textStyle": {
+                        "color": "rgb(66,37,72)"
+                    }
+                },
+                {
+                    "name": "\u4e03\u6b66\u58eb",
+                    "value": 235016,
+                    "textStyle": {
+                        "color": "rgb(24,91,133)"
+                    }
+                },
+                {
+                    "name": "\u5934\u53f7\u73a9\u5bb6",
+                    "value": 1514623,
+                    "textStyle": {
+                        "color": "rgb(4,120,110)"
+                    }
+                },
+                {
+                    "name": "\u6a21\u4eff\u6e38\u620f",
+                    "value": 719123,
+                    "textStyle": {
+                        "color": "rgb(151,33,115)"
+                    }
+                },
+                {
+                    "name": "\u60ca\u9b42\u8bb0",
+                    "value": 355600,
+                    "textStyle": {
+                        "color": "rgb(129,107,34)"
+                    }
+                },
+                {
+                    "name": "\u5927\u9c7c",
+                    "value": 626207,
+                    "textStyle": {
+                        "color": "rgb(42,142,25)"
+                    }
+                },
+                {
+                    "name": "\u5fc3\u7075\u5947\u65c5",
+                    "value": 1140390,
+                    "textStyle": {
+                        "color": "rgb(2,63,141)"
+                    }
+                },
+                {
+                    "name": "\u5c04\u96d5\u82f1\u96c4\u4f20\u4e4b\u4e1c\u6210\u897f\u5c31",
+                    "value": 717180,
+                    "textStyle": {
+                        "color": "rgb(32,12,2)"
+                    }
+                },
+                {
+                    "name": "\u8840\u6218\u94a2\u952f\u5cad",
+                    "value": 858670,
+                    "textStyle": {
+                        "color": "rgb(109,15,59)"
+                    }
+                },
+                {
+                    "name": "\u80cc\u9760\u80cc\uff0c\u8138\u5bf9\u8138",
+                    "value": 179286,
+                    "textStyle": {
+                        "color": "rgb(152,78,144)"
+                    }
+                },
+                {
+                    "name": "\u4f60\u7684\u540d\u5b57\u3002",
+                    "value": 1590673,
+                    "textStyle": {
+                        "color": "rgb(57,159,160)"
+                    }
+                },
+                {
+                    "name": "\u673a\u5668\u4eba\u4e4b\u68a6",
+                    "value": 434277,
+                    "textStyle": {
+                        "color": "rgb(59,81,109)"
+                    }
+                },
+                {
+                    "name": "\u6211\u662f\u5c71\u59c6",
+                    "value": 376073,
+                    "textStyle": {
+                        "color": "rgb(69,119,13)"
+                    }
+                },
+                {
+                    "name": "\u9633\u5149\u59d0\u59b9\u6dd8",
+                    "value": 637951,
+                    "textStyle": {
+                        "color": "rgb(74,133,88)"
+                    }
+                },
+                {
+                    "name": "\u6050\u6016\u76f4\u64ad",
+                    "value": 727507,
+                    "textStyle": {
+                        "color": "rgb(160,143,8)"
+                    }
+                },
+                {
+                    "name": "\u9ed1\u5ba2\u5e1d\u56fd3\uff1a\u77e9\u9635\u9769\u547d",
+                    "value": 496839,
+                    "textStyle": {
+                        "color": "rgb(141,124,1)"
+                    }
+                },
+                {
+                    "name": "\u5c0f\u4e11",
+                    "value": 1124434,
+                    "textStyle": {
+                        "color": "rgb(96,48,146)"
+                    }
+                },
+                {
+                    "name": "\u4e09\u5757\u5e7f\u544a\u724c",
+                    "value": 918975,
+                    "textStyle": {
+                        "color": "rgb(54,91,22)"
+                    }
+                },
+                {
+                    "name": "\u8c0d\u5f71\u91cd\u91cd3",
+                    "value": 470357,
+                    "textStyle": {
+                        "color": "rgb(128,131,153)"
+                    }
+                },
+                {
+                    "name": "\u7535\u952f\u60ca\u9b42",
+                    "value": 612216,
+                    "textStyle": {
+                        "color": "rgb(107,141,103)"
+                    }
+                },
+                {
+                    "name": "\u672b\u8def\u72c2\u82b1",
+                    "value": 345420,
+                    "textStyle": {
+                        "color": "rgb(106,129,113)"
+                    }
+                },
+                {
+                    "name": "\u9ad8\u5c71\u4e0b\u7684\u82b1\u73af",
+                    "value": 158030,
+                    "textStyle": {
+                        "color": "rgb(84,48,50)"
+                    }
+                },
+                {
+                    "name": "\u65e0\u95f4\u90532",
+                    "value": 566140,
+                    "textStyle": {
+                        "color": "rgb(27,32,121)"
+                    }
+                },
+                {
+                    "name": "\u8fbe\u62c9\u65af\u4e70\u5bb6\u4ff1\u4e50\u90e8",
+                    "value": 505414,
+                    "textStyle": {
+                        "color": "rgb(147,74,62)"
+                    }
+                },
+                {
+                    "name": "\u75af\u72c2\u539f\u59cb\u4eba",
+                    "value": 920430,
+                    "textStyle": {
+                        "color": "rgb(4,152,63)"
+                    }
+                },
+                {
+                    "name": "\u7eff\u91cc\u5947\u8ff9",
+                    "value": 387744,
+                    "textStyle": {
+                        "color": "rgb(18,77,51)"
+                    }
+                },
+                {
+                    "name": "\u7231\u5728\u5348\u591c\u964d\u4e34\u524d",
+                    "value": 472678,
+                    "textStyle": {
+                        "color": "rgb(6,4,139)"
+                    }
+                },
+                {
+                    "name": "\u75af\u72c2\u7684\u77f3\u5934",
+                    "value": 925037,
+                    "textStyle": {
+                        "color": "rgb(35,65,76)"
+                    }
+                },
+                {
+                    "name": "\u96e8\u4e2d\u66f2",
+                    "value": 268274,
+                    "textStyle": {
+                        "color": "rgb(0,102,152)"
+                    }
+                },
+                {
+                    "name": "2001\u592a\u7a7a\u6f2b\u6e38",
+                    "value": 395780,
+                    "textStyle": {
+                        "color": "rgb(63,66,13)"
+                    }
+                },
+                {
+                    "name": "\u6d77\u8857\u65e5\u8bb0",
+                    "value": 520396,
+                    "textStyle": {
+                        "color": "rgb(77,83,9)"
+                    }
+                },
+                {
+                    "name": "\u98ce\u4e4b\u8c37",
+                    "value": 393315,
+                    "textStyle": {
+                        "color": "rgb(105,0,159)"
+                    }
+                },
+                {
+                    "name": "\u4e0a\u5e1d\u4e4b\u57ce",
+                    "value": 333145,
+                    "textStyle": {
+                        "color": "rgb(158,42,83)"
+                    }
+                },
+                {
+                    "name": "\u5fc3\u8ff7\u5bab",
+                    "value": 616721,
+                    "textStyle": {
+                        "color": "rgb(125,125,152)"
+                    }
+                },
+                {
+                    "name": "\u82f1\u96c4\u672c\u8272",
+                    "value": 605655,
+                    "textStyle": {
+                        "color": "rgb(12,119,122)"
+                    }
+                },
+                {
+                    "name": "\u8bb0\u5fc6\u788e\u7247",
+                    "value": 668303,
+                    "textStyle": {
+                        "color": "rgb(97,128,39)"
+                    }
+                },
+                {
+                    "name": "\u7eb5\u6a2a\u56db\u6d77",
+                    "value": 473252,
+                    "textStyle": {
+                        "color": "rgb(9,14,58)"
+                    }
+                },
+                {
+                    "name": "\u65e0\u654c\u7834\u574f\u738b",
+                    "value": 611588,
+                    "textStyle": {
+                        "color": "rgb(154,29,85)"
+                    }
+                },
+                {
+                    "name": "\u5362\u65fa\u8fbe\u996d\u5e97",
+                    "value": 366850,
+                    "textStyle": {
+                        "color": "rgb(50,107,56)"
+                    }
+                },
+                {
+                    "name": "\u4e1c\u4eac\u6559\u7236",
+                    "value": 290742,
+                    "textStyle": {
+                        "color": "rgb(30,61,117)"
+                    }
+                },
+                {
+                    "name": "\u5c0f\u5077\u5bb6\u65cf",
+                    "value": 894677,
+                    "textStyle": {
+                        "color": "rgb(39,70,10)"
+                    }
+                },
+                {
+                    "name": "\u726f\u5cad\u8857\u5c11\u5e74\u6740\u4eba\u4e8b\u4ef6",
+                    "value": 368541,
+                    "textStyle": {
+                        "color": "rgb(132,133,88)"
+                    }
+                },
+                {
+                    "name": "\u6050\u6016\u6e38\u8f6e",
+                    "value": 988699,
+                    "textStyle": {
+                        "color": "rgb(25,2,32)"
+                    }
+                },
+                {
+                    "name": "\u51b0\u5ddd\u65f6\u4ee3",
+                    "value": 685444,
+                    "textStyle": {
+                        "color": "rgb(99,55,139)"
+                    }
+                },
+                {
+                    "name": "\u9b54\u5973\u5b85\u6025\u4fbf",
+                    "value": 523999,
+                    "textStyle": {
+                        "color": "rgb(75,9,1)"
+                    }
+                },
+                {
+                    "name": "\u8299\u84c9\u9547",
+                    "value": 189486,
+                    "textStyle": {
+                        "color": "rgb(130,137,89)"
+                    }
+                },
+                {
+                    "name": "\u5fe0\u72ac\u516b\u516c\u7269\u8bed",
+                    "value": 218476,
+                    "textStyle": {
+                        "color": "rgb(14,61,141)"
+                    }
+                },
+                {
+                    "name": "\u5c81\u6708\u795e\u5077",
+                    "value": 612437,
+                    "textStyle": {
+                        "color": "rgb(6,26,29)"
+                    }
+                },
+                {
+                    "name": "\u8352\u86ee\u6545\u4e8b",
+                    "value": 517187,
+                    "textStyle": {
+                        "color": "rgb(76,81,63)"
+                    }
+                },
+                {
+                    "name": "\u9057\u613f\u6e05\u5355",
+                    "value": 537789,
+                    "textStyle": {
+                        "color": "rgb(47,158,21)"
+                    }
+                },
+                {
+                    "name": "\u5927\u4f5b\u666e\u62c9\u65af",
+                    "value": 553320,
+                    "textStyle": {
+                        "color": "rgb(46,114,57)"
+                    }
+                },
+                {
+                    "name": "\u6e90\u4ee3\u7801",
+                    "value": 925001,
+                    "textStyle": {
+                        "color": "rgb(153,36,128)"
+                    }
+                },
+                {
+                    "name": "\u82b1\u675f\u822c\u7684\u604b\u7231",
+                    "value": 825748,
+                    "textStyle": {
+                        "color": "rgb(10,83,79)"
+                    }
+                },
+                {
+                    "name": "\u75af\u72c2\u7684\u9ea6\u514b\u65af4\uff1a\u72c2\u66b4\u4e4b\u8def",
+                    "value": 618117,
+                    "textStyle": {
+                        "color": "rgb(143,4,8)"
+                    }
+                },
+                {
+                    "name": "\u767d\u65e5\u68a6\u60f3\u5bb6",
+                    "value": 645957,
+                    "textStyle": {
+                        "color": "rgb(48,85,156)"
+                    }
+                },
+                {
+                    "name": "\u4f60\u770b\u8d77\u6765\u597d\u50cf\u5f88\u597d\u5403",
+                    "value": 375535,
+                    "textStyle": {
+                        "color": "rgb(123,101,86)"
+                    }
+                },
+                {
+                    "name": "\u53ef\u53ef\u897f\u91cc",
+                    "value": 346183,
+                    "textStyle": {
+                        "color": "rgb(56,83,29)"
+                    }
+                },
+                {
+                    "name": "\u8d2b\u6c11\u7a9f\u7684\u767e\u4e07\u5bcc\u7fc1",
+                    "value": 806580,
+                    "textStyle": {
+                        "color": "rgb(118,18,20)"
+                    }
+                },
+                {
+                    "name": "\u7231\u4e50\u4e4b\u57ce",
+                    "value": 1110772,
+                    "textStyle": {
+                        "color": "rgb(144,91,24)"
+                    }
+                },
+                {
+                    "name": "\u6ce2\u897f\u7c73\u4e9a\u72c2\u60f3\u66f2",
+                    "value": 689534,
+                    "textStyle": {
+                        "color": "rgb(151,117,85)"
+                    }
+                },
+                {
+                    "name": "\u57ce\u5e02\u4e4b\u5149",
+                    "value": 172718,
+                    "textStyle": {
+                        "color": "rgb(77,59,147)"
+                    }
+                },
+                {
+                    "name": "\u7206\u88c2\u9f13\u624b",
+                    "value": 690475,
+                    "textStyle": {
+                        "color": "rgb(98,71,3)"
+                    }
+                },
+                {
+                    "name": "\u4e1c\u90aa\u897f\u6bd2",
+                    "value": 635137,
+                    "textStyle": {
+                        "color": "rgb(136,45,122)"
+                    }
+                },
+                {
+                    "name": "\u9752\u86c7",
+                    "value": 600849,
+                    "textStyle": {
+                        "color": "rgb(87,157,152)"
+                    }
+                },
+                {
+                    "name": "\u54c8\u5229\u00b7\u6ce2\u7279\u4e0e\u6b7b\u4ea1\u5723\u5668(\u4e0a)",
+                    "value": 695141,
+                    "textStyle": {
+                        "color": "rgb(82,30,38)"
+                    }
+                },
+                {
+                    "name": "\u65e0\u803b\u6df7\u86cb",
+                    "value": 561664,
+                    "textStyle": {
+                        "color": "rgb(51,80,28)"
+                    }
+                },
+                {
+                    "name": "\u7ec8\u7ed3\u80052\uff1a\u5ba1\u5224\u65e5",
+                    "value": 385544,
+                    "textStyle": {
+                        "color": "rgb(94,138,92)"
+                    }
+                },
+                {
+                    "name": "\u5927\u7ea2\u706f\u7b3c\u9ad8\u9ad8\u6302",
+                    "value": 371235,
+                    "textStyle": {
+                        "color": "rgb(18,20,143)"
+                    }
+                },
+                {
+                    "name": "\u9ed1\u5929\u9e45",
+                    "value": 846554,
+                    "textStyle": {
+                        "color": "rgb(156,75,11)"
+                    }
+                },
+                {
+                    "name": "\u65b0\u9f99\u95e8\u5ba2\u6808",
+                    "value": 509415,
+                    "textStyle": {
+                        "color": "rgb(138,95,38)"
+                    }
+                },
+                {
+                    "name": "\u521d\u604b\u8fd9\u4ef6\u5c0f\u4e8b",
+                    "value": 1051372,
+                    "textStyle": {
+                        "color": "rgb(129,32,90)"
+                    }
+                },
+                {
+                    "name": "\u4eba\u5de5\u667a\u80fd",
+                    "value": 502072,
+                    "textStyle": {
+                        "color": "rgb(21,158,76)"
+                    }
+                },
+                {
+                    "name": "\u5343\u94a7\u4e00\u53d1",
+                    "value": 350036,
+                    "textStyle": {
+                        "color": "rgb(141,15,57)"
+                    }
+                },
+                {
+                    "name": "\u5d16\u4e0a\u7684\u6ce2\u599e",
+                    "value": 575041,
+                    "textStyle": {
+                        "color": "rgb(49,121,103)"
+                    }
+                },
+                {
+                    "name": "\u96e8\u4eba",
+                    "value": 442900,
+                    "textStyle": {
+                        "color": "rgb(155,112,56)"
+                    }
+                },
+                {
+                    "name": "\u864e\u53e3\u8131\u9669",
+                    "value": 296063,
+                    "textStyle": {
+                        "color": "rgb(76,43,68)"
+                    }
+                },
+                {
+                    "name": "\u54c8\u5229\u00b7\u6ce2\u7279\u4e0e\u51e4\u51f0\u793e",
+                    "value": 694919,
+                    "textStyle": {
+                        "color": "rgb(109,72,136)"
+                    }
+                },
+                {
+                    "name": "\u5f57\u661f\u6765\u7684\u90a3\u4e00\u591c",
+                    "value": 683659,
+                    "textStyle": {
+                        "color": "rgb(41,62,78)"
+                    }
+                },
+                {
+                    "name": "\u7f57\u751f\u95e8",
+                    "value": 358086,
+                    "textStyle": {
+                        "color": "rgb(92,56,62)"
+                    }
+                },
+                {
+                    "name": "\u6d77\u8fb9\u7684\u66fc\u5f7b\u65af\u7279",
+                    "value": 652036,
+                    "textStyle": {
+                        "color": "rgb(69,114,138)"
+                    }
+                },
+                {
+                    "name": "\u604b\u604b\u7b14\u8bb0\u672c",
+                    "value": 747626,
+                    "textStyle": {
+                        "color": "rgb(140,44,79)"
+                    }
+                },
+                {
+                    "name": "\u771f\u7231\u81f3\u4e0a",
+                    "value": 808216,
+                    "textStyle": {
+                        "color": "rgb(100,104,5)"
+                    }
+                },
+                {
+                    "name": "\u706b\u661f\u6551\u63f4",
+                    "value": 831672,
+                    "textStyle": {
+                        "color": "rgb(82,122,125)"
+                    }
+                },
+                {
+                    "name": "\u9ed1\u5ba2\u5e1d\u56fd2\uff1a\u91cd\u88c5\u4e0a\u9635",
+                    "value": 455256,
+                    "textStyle": {
+                        "color": "rgb(99,141,4)"
+                    }
+                },
+                {
+                    "name": "\u6b65\u5c65\u4e0d\u505c",
+                    "value": 327602,
+                    "textStyle": {
+                        "color": "rgb(109,39,112)"
+                    }
+                },
+                {
+                    "name": "\u51b0\u96ea\u5947\u7f18",
+                    "value": 827928,
+                    "textStyle": {
+                        "color": "rgb(136,97,97)"
+                    }
+                },
+                {
+                    "name": "\u5947\u8ff9\u7537\u5b69",
+                    "value": 600515,
+                    "textStyle": {
+                        "color": "rgb(16,102,114)"
+                    }
+                },
+                {
+                    "name": "\u5343\u5e74\u5973\u4f18",
+                    "value": 317885,
+                    "textStyle": {
+                        "color": "rgb(7,152,47)"
+                    }
+                },
+                {
+                    "name": "\u6218\u4e89\u4e4b\u738b",
+                    "value": 415231,
+                    "textStyle": {
+                        "color": "rgb(103,82,48)"
+                    }
+                },
+                {
+                    "name": "\u8c0d\u5f71\u91cd\u91cd2",
+                    "value": 399522,
+                    "textStyle": {
+                        "color": "rgb(136,141,17)"
+                    }
+                },
+                {
+                    "name": "\u8718\u86db\u4fa0\uff1a\u5e73\u884c\u5b87\u5b99",
+                    "value": 756467,
+                    "textStyle": {
+                        "color": "rgb(78,81,109)"
+                    }
+                },
+                {
+                    "name": "\u653b\u58f3\u673a\u52a8\u961f",
+                    "value": 217762,
+                    "textStyle": {
+                        "color": "rgb(100,4,75)"
+                    }
+                },
+                {
+                    "name": "\u8840\u94bb",
+                    "value": 421660,
+                    "textStyle": {
+                        "color": "rgb(100,69,110)"
+                    }
+                },
+                {
+                    "name": "\u5c0f\u59d0",
+                    "value": 574735,
+                    "textStyle": {
+                        "color": "rgb(67,61,87)"
+                    }
+                },
+                {
+                    "name": "\u9b42\u65ad\u84dd\u6865",
+                    "value": 310532,
+                    "textStyle": {
+                        "color": "rgb(65,128,46)"
+                    }
+                },
+                {
+                    "name": "\u9690\u85cf\u4eba\u7269",
+                    "value": 271775,
+                    "textStyle": {
+                        "color": "rgb(147,74,151)"
+                    }
+                },
+                {
+                    "name": "\u8840\u89c2\u97f3",
+                    "value": 559103,
+                    "textStyle": {
+                        "color": "rgb(146,62,136)"
+                    }
+                },
+                {
+                    "name": "\u623f\u95f4",
+                    "value": 399867,
+                    "textStyle": {
+                        "color": "rgb(155,23,33)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u70ed\u95e8\u7535\u5f71\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_df7435beb1c44fd7a3c06e6917c1066c.setOption(option_df7435beb1c44fd7a3c06e6917c1066c);
+    </script>
+    </div>
+
+    <script>
+    </script>
+    <script>
+        (function() {
+            containers = document.getElementsByClassName("chart-container");
+            if(containers.length > 0) {
+                containers[0].style.display = "block";
+            }
+        })()
+
+        function showChart(evt, chartID) {
+            let containers = document.getElementsByClassName("chart-container");
+            for (let i = 0; i < containers.length; i++) {
+                containers[i].style.display = "none";
+            }
+
+            let tablinks = document.getElementsByClassName("tablinks");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = "tablinks";
+            }
+
+            document.getElementById(chartID).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>

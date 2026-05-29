@@ -1,0 +1,6 @@
+name=input("请输入你的姓名:")
+print("您好，"+name)
+phone_number=int(input("请输入你的手机号:"))
+user_name=input("请输入用户名：")
+user_type=input("请输入用户类型：")
+print("您好，"+name+"，您是"+user_name+"，您是尊贵的"+user_type+"用户，欢迎您的到来！")
